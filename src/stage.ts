@@ -166,7 +166,9 @@ export function initStage(heroUrl: string): () => void {
   };
 
   function applyFg(it: Fg, x: number, y: number, introOp: number, s: number) {
-    const o = clamp((it.top + it.h / 2 - s - 0.1 * H) / (0.32 * H));
+    // sharp at the top of the page; only starts blurring/fading as the user scrolls down
+    const raw = (it.top + it.h / 2 - 0.1 * H) / (0.32 * H);
+    const o = clamp(raw + Math.max(0, 1 - raw) - s / (0.32 * H));
     const op = introOp * o;
     const tr = `${x.toFixed(2)}px ${(y - s).toFixed(2)}px`;
     const fl = o < 1 ? `blur(${((1 - o) * 9).toFixed(2)}px)` : "none";
