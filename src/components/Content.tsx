@@ -148,7 +148,7 @@ function Topbar() {
             href={WA_DEFAULT}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 items-center gap-2 rounded-full bg-[#25d366] px-4 text-[13px] font-semibold text-[#08301a] transition-transform hover:scale-[1.03]"
+            className="flex h-10 items-center gap-2 rounded-full bg-[#25d366] px-4 text-[13px] font-semibold text-white! [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.03]"
           >
             <WhatsAppIcon className="h-[18px] w-[18px]" />
             <span className="hidden sm:inline">Orçamento</span>
@@ -401,7 +401,7 @@ function Contact() {
               href={WA_DEFAULT}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-9 inline-flex h-14 items-center gap-3 rounded-full bg-[#25d366] px-8 text-[16px] font-semibold text-[#08301a] shadow-[0_18px_40px_-18px_rgba(37,211,102,0.8)] transition-transform hover:scale-[1.03]"
+              className="mt-9 inline-flex h-14 items-center gap-3 rounded-full bg-[#25d366] px-8 text-[16px] font-semibold text-white! [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] shadow-[0_18px_40px_-18px_rgba(37,211,102,0.8)] transition-transform hover:scale-[1.03]"
             >
               <WhatsAppIcon className="h-6 w-6" />
               Chamar no WhatsApp
@@ -520,7 +520,7 @@ function MenuOverlay() {
           href={WA_DEFAULT}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 items-center justify-center gap-3 rounded-full bg-[#25d366] text-[16px] font-semibold text-[#08301a]"
+          className="flex h-14 items-center justify-center gap-3 rounded-full bg-[#25d366] text-[16px] font-semibold text-white! [text-shadow:0_1px_2px_rgba(0,0,0,0.35)]"
         >
           <WhatsAppIcon className="h-6 w-6" />
           Orçar no WhatsApp
