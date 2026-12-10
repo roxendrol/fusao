@@ -4,7 +4,7 @@
 
 // WhatsApp: somente números, com DDI + DDD. Ex.: 5511999999999
 // TODO: troque pelo número real da Fusão Móveis Planejados.
-export const WHATSAPP_NUMBER = "5500000000000";
+export const WHATSAPP_NUMBER = "5551995056087";
 
 export const INSTAGRAM_HANDLE = "@fusaomoveisplanejados";
 export const INSTAGRAM_URL = "https://www.instagram.com/fusaomoveisplanejados/";
