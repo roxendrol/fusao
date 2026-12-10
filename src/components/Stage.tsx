@@ -1,45 +1,41 @@
 import { memo, useEffect } from "react";
-import hero from "../assets/img/hero.jpg";
-import closet from "../assets/img/closet.jpg";
-import banheiro from "../assets/img/banheiro.jpg";
-import quarto from "../assets/img/quarto.jpg";
-import living from "../assets/img/living.jpg";
 import { Arrow, ArrowRightSmall, ArrowUpRight, InstagramIcon, Laurel, Plus, SawMark, WhatsAppIcon } from "./icons";
-import { INSTAGRAM_URL, WA_DEFAULT } from "../config";
+import { Lines, useSite } from "../content";
 import { initStage } from "../stage";
 
-const COPY =
-  "Pequenos detalhes, grandes ambientes. A Fusão transforma espaços em experiências únicas, com móveis feitos sob medida para você.";
-
-function DiscoverInner() {
+function DiscoverInner({ label }: { label: string }) {
   return (
     <>
-      <span>VER PROJETOS</span>
+      <span>{label}</span>
       <Arrow />
     </>
   );
 }
 
 function Stage() {
+  const { c, WA_DEFAULT, INSTAGRAM_URL } = useSite();
+  const { hero, panel } = c;
+
   useEffect(() => {
-    const dispose = initStage(hero);
+    const dispose = initStage(hero.image);
     return dispose;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <>
       <div id="stage" className="pre">
         <div className="glow" />
-        <div className="caption">Onde o design encontra o conforto.</div>
+        <div className="caption">{hero.caption}</div>
 
         <div className="vid">
-          <div className="poster" style={{ backgroundImage: `url(${hero})` }} />
+          <div className="poster" style={{ backgroundImage: `url(${hero.image})` }} />
         </div>
 
         <nav className="nav">
           <a className="logo" href="#top" data-go="top">
             <SawMark />
-            <span>FUSÃO</span>
+            <span>{c.brand.logo}</span>
           </a>
           <div className="links">
             <a href="#sobre" data-go="sobre">NOSSA HISTÓRIA</a>
@@ -60,13 +56,11 @@ function Stage() {
 
         <div className="fg note">
           <div className="l1">
-            <span>Conheça o mundo da Fusão Móveis</span>
-            <span className="pill">SOB MEDIDA</span>
+            <span>{hero.noteTitle}</span>
+            <span className="pill">{hero.notePill}</span>
           </div>
           <p>
-            Móveis planejados para o dia a dia,
-            <br />
-            com mais elegância e funcionalidade.
+            <Lines text={hero.noteText} />
           </p>
         </div>
 
@@ -74,79 +68,65 @@ function Stage() {
           <div className="row">
             <Laurel className="laurel" />
             <div>
-              <div className="since">PROJETOS</div>
-              <div className="year">100%</div>
+              <div className="since">{hero.awardLabel}</div>
+              <div className="year">{hero.awardValue}</div>
             </div>
             <Laurel className="laurel r" />
           </div>
-          <h3>Organizar com elegância</h3>
+          <h3>{hero.awardTitle}</h3>
           <p>
-            Marcenaria sob medida e
-            <br />
-            acabamento premium.
+            <Lines text={hero.awardText} />
           </p>
           <Arrow className="arrow" />
         </div>
 
         <div className="fg photo">
-          <div className="shot">
-            <img src={living} alt="Living moderno com painel ripado e iluminação vertical" />
-            <span>LIVING</span>
-          </div>
-          <div className="shot">
-            <img src={closet} alt="Closet planejado em madeira clara" />
-            <span>CLOSET</span>
-          </div>
-          <div className="shot">
-            <img src={banheiro} alt="Banheiro com marcenaria sob medida" />
-            <span>BANHEIRO</span>
-          </div>
+          {c.shots.map((s, i) => (
+            <div className="shot" key={i}>
+              <img src={s.img} alt={s.alt} />
+              <span>{s.label}</span>
+            </div>
+          ))}
         </div>
 
         <div className="tb-slot hero" />
         <div className="tb-slot load" />
         <div className="fg tb">
-          <h1>FUSÃO</h1>
+          <h1>{hero.title}</h1>
           <div className="pwrap">
-            <p className="pc">
-              Mais que móveis planejados. A Fusão cria ambientes únicos, com marcenaria sob medida, acabamento premium e
-              design para o seu dia a dia.
-            </p>
-            <p className="pl">
-              Mais que móveis planejados. A Fusão cria ambientes únicos, com marcenaria sob medida, acabamento premium e
-              design para o seu dia a dia.
-            </p>
+            <p className="pc">{hero.paragraph}</p>
+            <p className="pl">{hero.paragraph}</p>
           </div>
         </div>
 
         <div className="fg cta">
           <a className="disc" href="#projetos" data-go="projetos">
-            <DiscoverInner />
+            <DiscoverInner label={hero.discover} />
           </a>
           <div className="btns">
             <a className="btn wa-btn" href={WA_DEFAULT} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />
-              Orçar no WhatsApp
+              {hero.waButton}
             </a>
             <a className="btn ig-btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               <InstagramIcon />
-              Seguir no Instagram
+              {hero.igButton}
             </a>
           </div>
         </div>
 
         <div className="fg explore" data-go="grid">
-          <span>EXPLORE MAIS</span>
+          <span>{hero.explore}</span>
         </div>
 
         <section className="panel">
           {/* slots */}
-          <div className="slot s-title1"><span className="t">NOSSA <b>ARTE</b></span></div>
-          <div className="slot s-title2"><span className="t">NOSSA <b>ARTE</b></span></div>
+          <div className="slot s-title1"><span className="t">{panel.titleA} <b>{panel.titleB}</b></span></div>
+          <div className="slot s-title2"><span className="t">{panel.titleA} <b>{panel.titleB}</b></span></div>
           <div className="slot s-copy1" />
           <div className="slot s-copy2" />
-          <div className="slot s-disc1"><div className="d"><DiscoverInner /></div></div>
-          <div className="slot s-disc2"><div className="d"><DiscoverInner /></div></div>
+          <div className="slot s-disc1"><div className="d"><DiscoverInner label={panel.discover} /></div></div>
+          <div className="slot s-disc2"><div className="d"><DiscoverInner label={panel.discover} /></div></div>
           <div className="slot s-tl1" />
           <div className="slot s-tl2" />
           <div className="slot s-tr1" />
@@ -154,33 +134,31 @@ function Stage() {
           <div className="slot s-k2" />
 
           <div className="p-title">
-            NOSSA <b>ARTE</b>
+            {panel.titleA} <b>{panel.titleB}</b>
           </div>
-          <p className="copy c">{COPY}</p>
-          <p className="copy l">{COPY}</p>
+          <p className="copy c">{panel.copy}</p>
+          <p className="copy l">{panel.copy}</p>
           <a className="p-disc" href="#projetos" data-go="projetos">
-            <DiscoverInner />
+            <DiscoverInner label={panel.discover} />
           </a>
 
           <div className="tile tl">
-            <img src={quarto} alt="Quarto com marcenaria sob medida e painel amadeirado iluminado" />
+            <img src={panel.tileLeftImg} alt={panel.tileLeftAlt} />
             <div className="ic"><ArrowUpRight /></div>
           </div>
           <div className="tile tr">
-            <img src={banheiro} alt="Banheiro com gabinete em madeira e nicho iluminado" />
+            <img src={panel.tileRightImg} alt={panel.tileRightAlt} />
             <div className="ic"><ArrowRightSmall /></div>
           </div>
 
           <div className="tcard">
             <div className="plus"><Plus /></div>
             <h3>
-              O que é a arte de
-              <br />
-              organizar com elegância?
+              <Lines text={panel.cardTitle} />
             </h3>
-            <p>É unir funcionalidade e estética: prateleiras amplas, gavetas espaçosas e cada centímetro pensado para você.</p>
+            <p>{panel.cardText}</p>
             <a className="more" href={WA_DEFAULT} target="_blank" rel="noopener noreferrer">
-              Pedir orçamento →
+              {panel.cardLink}
             </a>
           </div>
         </section>
